@@ -73,13 +73,13 @@ class Ok(Generic[T]):
         """
         Return the value.
         """
-        return self._value
+        pass
 
     def err(self) -> None:
         """
         Return `None`.
         """
-        return None
+        pass
 
     @property
     def value(self) -> T:
@@ -89,26 +89,20 @@ class Ok(Generic[T]):
         @deprecated Use `ok_value` or `err_value` instead. This method will be
         removed in a future version.
         """
-        warn(
-            "Accessing `.value` on Result type is deprecated, please use "
-            + "`.ok_value` or `.err_value` instead",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self._value
+        pass
 
     @property
     def ok_value(self) -> T:
         """
         Return the inner value.
         """
-        return self._value
+        pass
 
     def expect(self, _message: str) -> T:
         """
         Return the value.
         """
-        return self._value
+        pass
 
     def expect_err(self, message: str) -> NoReturn:
         """
@@ -120,7 +114,7 @@ class Ok(Generic[T]):
         """
         Return the value.
         """
-        return self._value
+        pass
 
     def unwrap_err(self) -> NoReturn:
         """
@@ -132,26 +126,26 @@ class Ok(Generic[T]):
         """
         Return the value.
         """
-        return self._value
+        pass
 
     def unwrap_or_else(self, op: object) -> T:
         """
         Return the value.
         """
-        return self._value
+        pass
 
     def unwrap_or_raise(self, e: object) -> T:
         """
         Return the value.
         """
-        return self._value
+        pass
 
     def map(self, op: Callable[[T], U]) -> Ok[U]:
         """
         The contained result is `Ok`, so return `Ok` with original value mapped to
         a new value using the passed in function.
         """
-        return Ok(op(self._value))
+        pass
 
     async def map_async(
         self, op: Callable[[T], Awaitable[U]]
@@ -160,34 +154,34 @@ class Ok(Generic[T]):
         The contained result is `Ok`, so return the result of `op` with the
         original value passed in
         """
-        return Ok(await op(self._value))
+        pass
 
     def map_or(self, default: object, op: Callable[[T], U]) -> U:
         """
         The contained result is `Ok`, so return the original value mapped to a new
         value using the passed in function.
         """
-        return op(self._value)
+        pass
 
     def map_or_else(self, default_op: object, op: Callable[[T], U]) -> U:
         """
         The contained result is `Ok`, so return original value mapped to
         a new value using the passed in `op` function.
         """
-        return op(self._value)
+        pass
 
     def map_err(self, op: object) -> Ok[T]:
         """
         The contained result is `Ok`, so return `Ok` with the original value
         """
-        return self
+        pass
 
     def and_then(self, op: Callable[[T], Result[U, E]]) -> Result[U, E]:
         """
         The contained result is `Ok`, so return the result of `op` with the
         original value passed in
         """
-        return op(self._value)
+        pass
 
     async def and_then_async(
         self, op: Callable[[T], Awaitable[Result[U, E]]]
@@ -196,26 +190,25 @@ class Ok(Generic[T]):
         The contained result is `Ok`, so return the result of `op` with the
         original value passed in
         """
-        return await op(self._value)
+        pass
 
     def or_else(self, op: object) -> Ok[T]:
         """
         The contained result is `Ok`, so return `Ok` with the original value
         """
-        return self
+        pass
 
     def inspect(self, op: Callable[[T], Any]) -> Result[T, E]:
         """
         Calls a function with the contained value if `Ok`. Returns the original result.
         """
-        op(self._value)
-        return self
+        pass
 
     def inspect_err(self, op: Callable[[E], Any]) -> Result[T, E]:
         """
         Calls a function with the contained value if `Err`. Returns the original result.
         """
-        return self
+        pass
 
 
 class DoException(Exception):
@@ -242,8 +235,7 @@ class Err(Generic[E]):
     def __iter__(self) -> Iterator[NoReturn]:
         def _iter() -> Iterator[NoReturn]:
             # Exception will be raised when the iterator is advanced, not when it's created
-            raise DoException(self)
-            yield  # This yield will never be reached, but is necessary to create a generator
+            pass
 
         return _iter()
 
@@ -272,13 +264,13 @@ class Err(Generic[E]):
         """
         Return `None`.
         """
-        return None
+        pass
 
     def err(self) -> E:
         """
         Return the error.
         """
-        return self._value
+        pass
 
     @property
     def value(self) -> E:
@@ -288,69 +280,51 @@ class Err(Generic[E]):
         @deprecated Use `ok_value` or `err_value` instead. This method will be
         removed in a future version.
         """
-        warn(
-            "Accessing `.value` on Result type is deprecated, please use "
-            + "`.ok_value` or '.err_value' instead",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self._value
+        pass
 
     @property
     def err_value(self) -> E:
         """
         Return the inner value.
         """
-        return self._value
+        pass
 
     def expect(self, message: str) -> NoReturn:
         """
         Raises an `UnwrapError`.
         """
-        exc = UnwrapError(
-            self,
-            f"{message}: {self._value!r}",
-        )
-        if isinstance(self._value, BaseException):
-            raise exc from self._value
-        raise exc
+        pass
 
     def expect_err(self, _message: str) -> E:
         """
         Return the inner value
         """
-        return self._value
+        pass
 
     def unwrap(self) -> NoReturn:
         """
         Raises an `UnwrapError`.
         """
-        exc = UnwrapError(
-            self,
-            f"Called `Result.unwrap()` on an `Err` value: {self._value!r}",
-        )
-        if isinstance(self._value, BaseException):
-            raise exc from self._value
-        raise exc
+        pass
 
     def unwrap_err(self) -> E:
         """
         Return the inner value
         """
-        return self._value
+        pass
 
     def unwrap_or(self, default: U) -> U:
         """
         Return `default`.
         """
-        return default
+        pass
 
     def unwrap_or_else(self, op: Callable[[E], T]) -> T:
         """
         The contained result is ``Err``, so return the result of applying
         ``op`` to the error value.
         """
-        return op(self._value)
+        pass
 
     def unwrap_or_raise(self, e: Type[TBE]) -> NoReturn:
         """
@@ -362,65 +336,64 @@ class Err(Generic[E]):
         """
         Return `Err` with the same value
         """
-        return self
+        pass
 
     async def map_async(self, op: object) -> Err[E]:
         """
         The contained result is `Ok`, so return the result of `op` with the
         original value passed in
         """
-        return self
+        pass
 
     def map_or(self, default: U, op: object) -> U:
         """
         Return the default value
         """
-        return default
+        pass
 
     def map_or_else(self, default_op: Callable[[], U], op: object) -> U:
         """
         Return the result of the default operation
         """
-        return default_op()
+        pass
 
     def map_err(self, op: Callable[[E], F]) -> Err[F]:
         """
         The contained result is `Err`, so return `Err` with original error mapped to
         a new value using the passed in function.
         """
-        return Err(op(self._value))
+        pass
 
     def and_then(self, op: object) -> Err[E]:
         """
         The contained result is `Err`, so return `Err` with the original value
         """
-        return self
+        pass
 
     async def and_then_async(self, op: object) -> Err[E]:
         """
         The contained result is `Err`, so return `Err` with the original value
         """
-        return self
+        pass
 
     def or_else(self, op: Callable[[E], Result[T, F]]) -> Result[T, F]:
         """
         The contained result is `Err`, so return the result of `op` with the
         original value passed in
         """
-        return op(self._value)
+        pass
 
     def inspect(self, op: Callable[[T], Any]) -> Result[T, E]:
         """
         Calls a function with the contained value if `Ok`. Returns the original result.
         """
-        return self
+        pass
 
     def inspect_err(self, op: Callable[[E], Any]) -> Result[T, E]:
         """
         Calls a function with the contained value if `Err`. Returns the original result.
         """
-        op(self._value)
-        return self
+        pass
 
 
 # define Result as a generic type alias for use
@@ -461,7 +434,7 @@ class UnwrapError(Exception):
         """
         Returns the original result.
         """
-        return self._result
+        pass
 
 
 def as_result(
@@ -483,15 +456,7 @@ def as_result(
         """
         Decorator to turn a function into one that returns a ``Result``.
         """
-
-        @functools.wraps(f)
-        def wrapper(*args: P.args, **kwargs: P.kwargs) -> Result[R, TBE]:
-            try:
-                return Ok(f(*args, **kwargs))
-            except exceptions as exc:
-                return Err(exc)
-
-        return wrapper
+        pass
 
     return decorator
 
@@ -516,15 +481,7 @@ def as_async_result(
         """
         Decorator to turn a function into one that returns a ``Result``.
         """
-
-        @functools.wraps(f)
-        async def async_wrapper(*args: P.args, **kwargs: P.kwargs) -> Result[R, TBE]:
-            try:
-                return Ok(await f(*args, **kwargs))
-            except exceptions as exc:
-                return Err(exc)
-
-        return async_wrapper
+        pass
 
     return decorator
 
