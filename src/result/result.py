@@ -64,10 +64,10 @@ class Ok(Generic[T]):
         return hash((True, self._value))
 
     def is_ok(self) -> Literal[True]:
-        return True
+        pass
 
     def is_err(self) -> Literal[False]:
-        return False
+        pass
 
     def ok(self) -> T:
         """
@@ -108,7 +108,7 @@ class Ok(Generic[T]):
         """
         Raise an UnwrapError since this type is `Ok`
         """
-        raise UnwrapError(self, message)
+        pass
 
     def unwrap(self) -> T:
         """
@@ -120,7 +120,7 @@ class Ok(Generic[T]):
         """
         Raise an UnwrapError since this type is `Ok`
         """
-        raise UnwrapError(self, "Called `Result.unwrap_err()` on an `Ok` value")
+        pass
 
     def unwrap_or(self, _default: U) -> T:
         """
@@ -255,10 +255,10 @@ class Err(Generic[E]):
         return hash((False, self._value))
 
     def is_ok(self) -> Literal[False]:
-        return False
+        pass
 
     def is_err(self) -> Literal[True]:
-        return True
+        pass
 
     def ok(self) -> None:
         """
@@ -330,7 +330,7 @@ class Err(Generic[E]):
         """
         The contained result is ``Err``, so raise the exception with the value.
         """
-        raise e(self._value)
+        pass
 
     def map(self, op: object) -> Err[E]:
         """
@@ -446,19 +446,7 @@ def as_result(
     Regular return values are turned into ``Ok(return_value)``. Raised
     exceptions of the specified exception type(s) are turned into ``Err(exc)``.
     """
-    if not exceptions or not all(
-        inspect.isclass(exception) and issubclass(exception, BaseException)
-        for exception in exceptions
-    ):
-        raise TypeError("as_result() requires one or more exception types")
-
-    def decorator(f: Callable[P, R]) -> Callable[P, Result[R, TBE]]:
-        """
-        Decorator to turn a function into one that returns a ``Result``.
-        """
-        pass
-
-    return decorator
+    pass
 
 
 def as_async_result(
@@ -469,21 +457,7 @@ def as_async_result(
     Regular return values are turned into ``Ok(return_value)``. Raised
     exceptions of the specified exception type(s) are turned into ``Err(exc)``.
     """
-    if not exceptions or not all(
-        inspect.isclass(exception) and issubclass(exception, BaseException)
-        for exception in exceptions
-    ):
-        raise TypeError("as_result() requires one or more exception types")
-
-    def decorator(
-        f: Callable[P, Awaitable[R]]
-    ) -> Callable[P, Awaitable[Result[R, TBE]]]:
-        """
-        Decorator to turn a function into one that returns a ``Result``.
-        """
-        pass
-
-    return decorator
+    pass
 
 
 def is_ok(result: Result[T, E]) -> TypeIs[Ok[T]]:
@@ -500,7 +474,7 @@ def is_ok(result: Result[T, E]) -> TypeIs[Ok[T]]:
     ```
 
     """
-    return result.is_ok()
+    pass
 
 
 def is_err(result: Result[T, E]) -> TypeIs[Err[E]]:
@@ -517,7 +491,7 @@ def is_err(result: Result[T, E]) -> TypeIs[Err[E]]:
     ```
 
     """
-    return result.is_err()
+    pass
 
 
 def do(gen: Generator[Result[T, E], None, None]) -> Result[T, E]:
@@ -548,21 +522,7 @@ def do(gen: Generator[Result[T, E], None, None]) -> Result[T, E]:
     your type checker might be unable to infer the return type.
     To avoid an error, you might need to help it with the type hint.
     """
-    try:
-        return next(gen)
-    except DoException as e:
-        out: Err[E] = e.err  # type: ignore
-        return out
-    except TypeError as te:
-        # Turn this into a more helpful error message.
-        # Python has strange rules involving turning generators involving `await`
-        # into async generators, so we want to make sure to help the user clearly.
-        if "'async_generator' object is not an iterator" in str(te):
-            raise TypeError(
-                "Got async_generator but expected generator."
-                "See the section on do notation in the README."
-            )
-        raise te
+    pass
 
 
 async def do_async(
@@ -616,11 +576,4 @@ async def do_async(
     as accepting only an async generator. This is additional motivation
     to accept either.
     """
-    try:
-        if isinstance(gen, AsyncGenerator):
-            return await gen.__anext__()
-        else:
-            return next(gen)
-    except DoException as e:
-        out: Err[E] = e.err  # type: ignore
-        return out
+    pass
